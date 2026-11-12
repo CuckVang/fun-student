@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fun Student</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- Вход -->
+<div id="loginView" class="login-wrap hidden">
+  <form class="login" id="loginForm">
+    <h1>Fun Student</h1>
+    <p>Войдите, чтобы продолжить</p>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" required autocomplete="username"></div>
+    <div class="field"><label for="password">Пароль</label><input id="password" type="password" required autocomplete="current-password"></div>
+    <div id="loginError" class="error-text hidden"></div>
+    <button class="btn primary block" type="submit">Войти</button>
+    <div class="demo">
+      <small>Тестовые пользователи (создаются при старте приложения):</small>
+      <div class="row">
+        <button type="button" class="btn sm" data-demo="superadmin@example.com:superAdmin">superadmin</button>
+        <button type="button" class="btn sm" data-demo="admin@example.com:admin">admin</button>
+        <button type="button" class="btn sm" data-demo="teacher@example.com:teacher">teacher</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Приложение -->
+<div id="appView" class="hidden">
+  <header>
+    <div class="bar">
+      <span class="logo">Fun Student</span>
+      <nav id="nav"></nav>
+      <div class="who"><b id="whoEmail"></b><br><span id="whoRoles"></span></div>
+      <button class="btn sm" id="logoutBtn">Выйти</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="studentsTab" class="hidden">
+      <div class="head">
+        <h2>Студенты <span class="count" id="studentsCount"></span></h2>
+        <input type="text" class="search" id="studentSearch" placeholder="Поиск…">
+        <button class="btn primary admin-only" id="addStudentBtn">+ Добавить</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th style="width:70px">ID</th><th>Имя</th><th>Фамилия</th><th class="admin-only"></th></tr></thead>
+          <tbody id="studentsBody"></tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:13px">Нажмите на строку, чтобы открыть карточку студента.</p>
+    </section>
+
+    <section id="usersTab" class="hidden">
+      <div class="head">
+        <h2>Пользователи <span class="count" id="usersCount"></span></h2>
+        <button class="btn primary" id="addUserBtn">+ Добавить</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th style="width:70px">ID</th><th>Email</th><th>Роли</th><th></th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="noAccessTab" class="hidden">
+      <div class="card empty">Для вашей роли нет доступных разделов.</div>
+    </section>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
