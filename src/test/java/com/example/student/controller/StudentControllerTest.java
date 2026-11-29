@@ -39,7 +39,6 @@ class StudentControllerTest {
     @MockitoBean
     private UserDetailsService userDetailsService;
 
-    // ---------- без входа ----------
 
     @Test
     void withoutLogin_accessIsDenied() throws Exception {
@@ -48,7 +47,6 @@ class StudentControllerTest {
         verifyNoInteractions(studentService);
     }
 
-    // ---------- преподаватель ----------
 
     @Test
     @WithMockUser(roles = "TEACHER")
@@ -80,7 +78,6 @@ class StudentControllerTest {
         verify(studentService, never()).save(any());
     }
 
-    // ---------- администратор ----------
 
     @Test
     @WithMockUser(roles = "ADMIN")
@@ -94,7 +91,6 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.id").value(6))
                 .andExpect(jsonPath("$.name").value("Анна"));
 
-        // поле phone_number из JSON должно попасть в phoneNumber
         verify(studentService).save(argThat(r -> "+7900".equals(r.getPhoneNumber())));
     }
 
@@ -131,7 +127,6 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.message").value("Student with ID 99 not found!"));
     }
 
-    // ---------- суперадмин ----------
 
     @Test
     @WithMockUser(roles = "SUPER_ADMIN")

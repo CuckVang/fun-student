@@ -32,7 +32,6 @@ class StudentServiceImplTest {
 
     @BeforeEach
     void setUp() {
-        // маппер простой, поэтому используем настоящий, а не заглушку
         studentService = new StudentServiceImpl(studentRepository, new StudentMapperImpl());
     }
 
@@ -59,7 +58,6 @@ class StudentServiceImplTest {
         assertThat(response.getName()).isEqualTo("Иван");
         assertThat(response.getSurname()).isEqualTo("Петров");
 
-        // проверяем, что в базу ушли все поля из запроса
         ArgumentCaptor<Student> captor = ArgumentCaptor.forClass(Student.class);
         verify(studentRepository).save(captor.capture());
         assertThat(captor.getValue().getPhoneNumber()).isEqualTo("+79001234567");
@@ -120,7 +118,6 @@ class StudentServiceImplTest {
         when(studentRepository.findById(1L)).thenReturn(Optional.of(s));
         when(studentRepository.save(any(Student.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        // телефон передаём, email — нет (null)
         studentService.update(1L, new StudentUpdateRequest("222", null));
 
         assertThat(s.getPhoneNumber()).isEqualTo("222");

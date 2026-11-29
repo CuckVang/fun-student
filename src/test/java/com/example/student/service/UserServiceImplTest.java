@@ -58,7 +58,6 @@ class UserServiceImplTest {
         assertThat(response.getEmail()).isEqualTo("new@mail.ru");
         assertThat(response.getRoles()).containsExactly(Role.TEACHER);
 
-        // пароль в базе должен храниться не открытым текстом, а в виде хеша
         ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
         verify(userRepository).save(captor.capture());
         String saved = captor.getValue().getPassword();

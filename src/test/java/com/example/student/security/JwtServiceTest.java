@@ -49,7 +49,6 @@ class JwtServiceTest {
     @Test
     void tamperedToken_isRejected() {
         String token = jwtService.generateToken("admin@example.com", Set.of(Role.ADMIN));
-        // портим первый символ подписи (подпись идёт после последней точки)
         int i = token.lastIndexOf('.') + 1;
         char c = token.charAt(i);
         String broken = token.substring(0, i) + (c == 'A' ? 'B' : 'A') + token.substring(i + 1);
